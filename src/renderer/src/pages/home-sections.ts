@@ -43,6 +43,7 @@ export const HOME_SECTIONS: readonly HomeSection[] = [
       { key: 'wheel', emoji: '🎡', path: ToolPath.ColorWheel, tone: TileTone.Mint },
       { key: 'mix', emoji: '🧪', path: ToolPath.ColorMix, tone: TileTone.Sky },
       { key: 'palette', emoji: '🎨', path: ToolPath.ColorPalette, tone: TileTone.Lilac },
+      { key: 'library', emoji: '🗂️', path: ToolPath.ColorLibrary, tone: TileTone.Rose },
       { key: 'temperature', emoji: '🌡️', path: ToolPath.ColorTemperature, tone: TileTone.Peach },
       { key: 'theory', emoji: '📖', path: ToolPath.ColorTheory, tone: TileTone.Butter },
     ],

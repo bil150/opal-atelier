@@ -1,6 +1,7 @@
 import '@testing-library/jest-dom/vitest'
 import { cleanup } from '@testing-library/react'
 import { afterEach, vi } from 'vitest'
+import { resetPaletteStoreForTests } from '@renderer/features/color/library/palette-store'
 import { resetBackdropForTests } from '@renderer/theme/backdrop'
 import { resetColorSchemeForTests } from '@renderer/theme/color-scheme'
 
@@ -12,4 +13,5 @@ afterEach(() => {
   localStorage.clear()
   resetBackdropForTests()
   resetColorSchemeForTests()
+  resetPaletteStoreForTests()
 })

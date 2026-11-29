@@ -1,4 +1,5 @@
 /** Everything Opal Atelier keeps on this device, measured and deleted as a whole. */
+import { getPaletteStore } from '@renderer/features/color/library/palette-store'
 import { LEGACY_TUBES_KEY, getTubeStore } from '@renderer/features/paints/tube-store'
 import { STORAGE_PREFIX } from '@renderer/hooks/use-local-storage'
 import { DEFAULT_BACKDROP, setBackdrop } from '@renderer/theme/backdrop'
@@ -37,6 +38,7 @@ export function wipeAppData(storage: Storage = localStorage): void {
     // storage blocked: nothing was kept anyway
   }
   getTubeStore().update(() => [])
+  getPaletteStore().reload()
   setBackdrop(DEFAULT_BACKDROP)
   setColorScheme(DEFAULT_COLOR_SCHEME)
 }

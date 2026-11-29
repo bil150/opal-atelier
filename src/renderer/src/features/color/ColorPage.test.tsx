@@ -10,7 +10,13 @@ describe('Colour tool', () => {
   it('opens on the wheel, with the tabs of the original page', async () => {
     await renderApp('/color', Locale.English)
     const tabs = screen.getAllByRole('tab').map((t) => t.getAttribute('aria-label'))
-    expect(tabs).toEqual(['Colour wheel', 'Mixing simulator', 'Temperature and neutrals', 'Colour theory'])
+    expect(tabs).toEqual([
+      'Colour wheel',
+      'Mixing simulator',
+      'My palettes',
+      'Temperature and neutrals',
+      'Colour theory',
+    ])
     expect(screen.getByRole('tab', { name: 'Colour wheel' })).toHaveAttribute('aria-selected', 'true')
     expect(
       screen.getByRole('img', { name: /^Colour wheel, complementary: Yellow, Violet/ }),

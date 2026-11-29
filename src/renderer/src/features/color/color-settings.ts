@@ -2,12 +2,15 @@
 import { PaintSource, isPaintSource, DEFAULT_GENERIC_IDS } from '@renderer/features/paints/paint-options'
 import { field, isBoolean, isFiniteNumber, isOneOf, readStored } from '@renderer/hooks/use-local-storage'
 import { Harmony, TemperatureAction, WheelMode, mod } from '@renderer/lib/color-theory'
+import { LibrarySort } from './library/palette-search'
 
 /** Sections reachable by URL (/color/:section). "palette" opens the simulator in whole-palette mode. */
 export enum ColorSection {
   Wheel = 'wheel',
   Mix = 'mix',
   Palette = 'palette',
+  /** Palette library and the user's own palettes. */
+  Library = 'library',
   Temperature = 'temperature',
   Theory = 'theory',
 }
@@ -15,6 +18,7 @@ export enum ColorSection {
 export enum ColorTab {
   Wheel = 'wheel',
   Mix = 'mix',
+  Library = 'library',
   Temperature = 'temperature',
   Theory = 'theory',
 }
@@ -147,4 +151,20 @@ export const PALETTE_PRESETS: Readonly<Record<PalettePreset, readonly string[]>>
   [PalettePreset.Cmy]: ['primary-cyan', 'primary-magenta', 'primary-yellow'],
   [PalettePreset.Ryb]: ['primary-yellow', 'primary-red', 'primary-blue'],
   [PalettePreset.Earths]: ['yellow-ochre', 'burnt-sienna', 'ultramarine-blue'],
+}
+
+export interface LibrarySettings {
+  readonly sort: LibrarySort
+  /** Paints the colour recipes are made with. */
+  readonly recipeSource: PaintSource
+  /** Palette last viewed. */
+  readonly selectedId: string | null
+}
+
+export function sanitizeLibrary(raw: unknown): LibrarySettings {
+  return {
+    sort: field(raw, 'sort', isOneOf(Object.values(LibrarySort)), LibrarySort.Default),
+    recipeSource: field(raw, 'recipeSource', isPaintSource, PaintSource.Generic),
+    selectedId: field(raw, 'selectedId', isId, null as string | null),
+  }
 }

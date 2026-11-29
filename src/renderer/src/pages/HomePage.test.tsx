@@ -21,7 +21,7 @@ describe('HomePage', () => {
     expect(within(reference).getByRole('link', { name: /Glossary/ })).toBeInTheDocument()
 
     const colour = screen.getByRole('heading', { name: 'Colour' }).closest('section')!
-    expect(within(colour).getAllByRole('link')).toHaveLength(5)
+    expect(within(colour).getAllByRole('link')).toHaveLength(6)
 
     const mannequin = screen.getByRole('heading', { name: 'Mannequin' }).closest('section')!
     expect(within(mannequin).getAllByRole('link')).toHaveLength(3)
@@ -42,7 +42,7 @@ describe('HomePage', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Bienvenue à l’atelier' })).toBeInTheDocument()
     expect(screen.getByText('Fonctionne hors ligne')).toBeInTheDocument()
     const colour = screen.getByRole('heading', { level: 2, name: 'Couleur' }).closest('section')!
-    expect(within(colour).getByText('5 outils')).toBeInTheDocument()
+    expect(within(colour).getByText('6 outils')).toBeInTheDocument()
   })
 
   it('sends unknown addresses back home', async () => {

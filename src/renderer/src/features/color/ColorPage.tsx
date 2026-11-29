@@ -7,6 +7,7 @@ import { StudioFrame, type StudioTab } from '@renderer/components/studio/StudioF
 import { useStudioLayout } from '@renderer/components/studio/use-studio-layout'
 import { AppRoute } from '@renderer/routes'
 import { ColorSection, ColorTab, MixMode, isColorSection, lastMixMode } from './color-settings'
+import { LibraryView } from './library/LibraryView'
 import { MixView } from './mix/MixView'
 import { TemperatureView } from './temperature/TemperatureView'
 import { TheoryView } from './theory/TheoryView'
@@ -24,6 +25,14 @@ const TAB_ICONS: Readonly<Record<ColorTab, ReactNode>> = {
     <>
       <path d="M8 3.5c2.6 3.2 4 5.4 4 7.2a4 4 0 0 1-8 0c0-1.8 1.4-4 4-7.2z" />
       <path d="M16 9.5c2.6 3.2 4 5.4 4 7.2a4 4 0 0 1-8 0c0-1.8 1.4-4 4-7.2z" />
+    </>
+  ),
+  [ColorTab.Library]: (
+    <>
+      <rect x="3" y="4" width="5" height="16" rx="1.5" />
+      <rect x="9.5" y="4" width="5" height="16" rx="1.5" />
+      <path d="M16.5 5.2l3.6-1 3.4 14.2-3.6 1z" />
+      <path d="M3 9h5M9.5 13h5" />
     </>
   ),
   [ColorTab.Temperature]: (
@@ -45,11 +54,12 @@ const TAB_OF_SECTION: Readonly<Record<ColorSection, ColorTab>> = {
   [ColorSection.Wheel]: ColorTab.Wheel,
   [ColorSection.Mix]: ColorTab.Mix,
   [ColorSection.Palette]: ColorTab.Mix,
+  [ColorSection.Library]: ColorTab.Library,
   [ColorSection.Temperature]: ColorTab.Temperature,
   [ColorSection.Theory]: ColorTab.Theory,
 }
 
-/** Colour tool: wheel and harmonies, mixing simulator, temperature and neutrals, colour theory. */
+/** Colour tool: wheel and harmonies, mixing simulator, palette library, temperature and neutrals, colour theory. */
 export function ColorPage() {
   const { t } = useTranslation()
   const navigate = useNavigate()
@@ -76,7 +86,14 @@ export function ColorPage() {
       width={PageWidth.Full}
     >
       <h1 className="sr-only">{t('color.title')}</h1>
-      <StudioFrame tabs={tabs} activeTab={tab} onSelectTab={selectTab} layout={layout} onLayout={setLayout}>
+      <StudioFrame
+        tabs={tabs}
+        activeTab={tab}
+        onSelectTab={selectTab}
+        layout={layout}
+        onLayout={setLayout}
+        showLayout={tab !== ColorTab.Library}
+      >
         {tab === ColorTab.Wheel ? <WheelView layout={layout} /> : null}
         {tab === ColorTab.Mix ? (
           <MixView
@@ -84,6 +101,7 @@ export function ColorPage() {
             mode={section === ColorSection.Palette ? MixMode.Palette : MixMode.Single}
           />
         ) : null}
+        {tab === ColorTab.Library ? <LibraryView /> : null}
         {tab === ColorTab.Temperature ? <TemperatureView layout={layout} /> : null}
         {tab === ColorTab.Theory ? <TheoryView /> : null}
       </StudioFrame>

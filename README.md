@@ -66,6 +66,12 @@ which hues are within reach and which escape the palette.
   <img src="docs/screenshots/colour-palette.png" alt="Whole palette: the range of colours cyan, magenta, yellow, cobalt blue and white can reach" width="80%" />
 </p>
 
+### My palettes
+
+Make your own palettes, or import them from a JSON file; the list starts empty. View a palette to read it as in
+the colour theory cards, check its proportions with squares to move and resize, and mix its colours
+from generic paints or from your own tubes. Palettes stay on the device and travel as a JSON file.
+
 ## Targets
 
 One React codebase, three ways to use it:
