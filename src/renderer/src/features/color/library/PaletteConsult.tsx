@@ -43,7 +43,47 @@ interface PaletteConsultProps {
   readonly onClose: () => void
 }
 
-/** A palette in full: its reading as in the theory cards, then each colour and how to mix it. */
+/** The proportion check, folded at first: it opens only when asked for. */
+function ProportionCheck({
+  target,
+  shown,
+}: {
+  readonly target: ConsultTarget
+  readonly shown: (c: Rgb01) => Rgb01
+}) {
+  const { t } = useTranslation()
+  const [open, setOpen] = useState(false)
+  const bodyId = useId()
+  return (
+    <section className="flex flex-col gap-2.5 rounded-xl border border-line">
+      <h3>
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={bodyId}
+          onClick={() => setOpen(!open)}
+          className="flex w-full items-center justify-between gap-2 px-3.5 py-3 text-left text-[15px] font-semibold hover:bg-highlight"
+        >
+          {t('color.library.composition.title')}
+          <svg
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            className={`size-4 flex-none fill-none stroke-current stroke-2 transition-transform [stroke-linecap:round] [stroke-linejoin:round] motion-reduce:transition-none ${open ? 'rotate-180' : ''}`}
+          >
+            <path d="M6 9l6 6 6-6" />
+          </svg>
+        </button>
+      </h3>
+      {open ? (
+        <div id={bodyId} className="px-3.5 pb-3.5">
+          <CompositionEditor id={target.id} name={target.name} colors={target.colors} shown={shown} />
+        </div>
+      ) : null}
+    </section>
+  )
+}
+
+/** A palette in full: its reading as in the theory cards, each colour and how to mix it, then its proportions. */
 export function PaletteConsult({ target, source, onSource, shown, onClose }: PaletteConsultProps) {
   const { t } = useTranslation()
   return (
@@ -58,10 +98,6 @@ export function PaletteConsult({ target, source, onSource, shown, onClose }: Pal
           <section className="flex flex-col gap-2.5 rounded-xl bg-panel p-3.5">
             <h3 className="text-[13px] font-semibold opacity-70">{t('color.library.analysis')}</h3>
             <PaletteReading name={target.name} colors={target.colors} shown={shown} />
-          </section>
-          <section className="flex flex-col gap-2.5">
-            <h3 className="text-[15px] font-semibold">{t('color.library.composition.title')}</h3>
-            <CompositionEditor id={target.id} name={target.name} colors={target.colors} shown={shown} />
           </section>
           <section className="flex flex-col gap-2.5">
             <div className="flex flex-wrap items-center justify-between gap-2">
@@ -83,6 +119,7 @@ export function PaletteConsult({ target, source, onSource, shown, onClose }: Pal
             </ul>
             <Note>{t('studio.indicative')}</Note>
           </section>
+          <ProportionCheck target={target} shown={shown} />
         </div>
       ) : null}
     </Dialog>

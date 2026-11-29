@@ -67,7 +67,7 @@
       },
       "library": {
         "title": "Mes palettes",
-        "description": "Composez et gardez vos palettes : les consulter, les disposer, mélanger leurs couleurs."
+        "description": "Composez et gardez vos palettes : les consulter, vérifier leurs proportions, mélanger leurs couleurs."
       },
       "temperature": {
         "title": "Températures et neutres",
@@ -552,7 +552,7 @@
       "cancel": "Annuler",
       "close": "Fermer",
       "consult": "Consulter",
-      "consultLabel": "Consulter {{name}} : sa lecture, sa composition, ses mélanges",
+      "consultLabel": "Consulter {{name}} : sa lecture, ses proportions, ses mélanges",
       "consultColours": "Mélanger les couleurs",
       "recipeSource": "Fabriquer avec",
       "howTo": "Comment la fabriquer",
@@ -568,9 +568,9 @@
         "coolest": "Plus froides d’abord"
       },
       "composition": {
-        "title": "Composition",
-        "intro": "Déplacez les carrés, changez leur taille : les mêmes couleurs changent selon leur place et leur surface (contraste de quantité).",
-        "figure": "Composition de {{name}}",
+        "title": "Vérification des proportions",
+        "intro": "Un moyen de voir les proportions avant de peindre : combien de chaque couleur ? Agrandissez ou réduisez un carré, déplacez-le, et regardez l’équilibre changer. Un peu d’une couleur forte tient tête à beaucoup d’une couleur calme (contraste de quantité).",
+        "figure": "Vérification des proportions de {{name}}",
         "square": "Couleur {{n}}, {{hex}} : {{size}} % de large. Flèches pour la déplacer, + et − pour la redimensionner, Page haut et Page bas pour la mettre devant ou derrière.",
         "ground": "Fond",
         "groundLabel": "Fond : couleur {{n}}, {{hex}}",
@@ -579,7 +579,7 @@
         "back": "Mettre derrière",
         "reset": "Réinitialiser",
         "selectHint": "Touchez un carré pour le déplacer ; son coin le redimensionne.",
-        "shares": "Surface de chaque couleur",
+        "shares": "Proportion de chaque couleur",
         "share": "Couleur {{n}} : {{share}} %"
       }
     }

@@ -72,12 +72,18 @@ describe('My palettes', () => {
     expect(within(view).getByText('Light-dark')).toBeInTheDocument()
   })
 
-  it('composes the palette: squares to move, resize, stack, on a chosen ground', async () => {
+  it('checks the proportions: squares to move, resize, stack, on a chosen ground', async () => {
     storePalettes([LAGOON])
     await renderApp('/color/library', Locale.English)
     await userEvent.click(screen.getByRole('button', { name: 'View Lagoon' }))
     const view = screen.getByRole('dialog', { name: 'Lagoon' })
-    const canvas = within(view).getByRole('group', { name: 'Composition of Lagoon' })
+    // Below the mixes, folded until asked for.
+    const toggle = within(view).getByRole('button', { name: 'Proportion check' })
+    expect(toggle).toHaveAttribute('aria-expanded', 'false')
+    expect(within(view).queryByRole('group', { name: 'Proportion check of Lagoon' })).toBeNull()
+    await userEvent.click(toggle)
+    expect(toggle).toHaveAttribute('aria-expanded', 'true')
+    const canvas = within(view).getByRole('group', { name: 'Proportion check of Lagoon' })
     within(canvas)
       .getByRole('button', { name: /^Colour 2, #107965: 34 % wide/ })
       .focus()

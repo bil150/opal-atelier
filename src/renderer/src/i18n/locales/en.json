@@ -67,7 +67,7 @@
       },
       "library": {
         "title": "My palettes",
-        "description": "Make and keep your palettes: view them, set them out, mix their colours."
+        "description": "Make and keep your palettes: view them, check their proportions, mix their colours."
       },
       "temperature": {
         "title": "Temperature and neutrals",
@@ -552,7 +552,7 @@
       "cancel": "Cancel",
       "close": "Close",
       "consult": "View",
-      "consultLabel": "View {{name}}: its reading, its composition, its mixes",
+      "consultLabel": "View {{name}}: its reading, its proportions, its mixes",
       "consultColours": "Mix the colours",
       "recipeSource": "Mix with",
       "howTo": "How to mix it",
@@ -568,9 +568,9 @@
         "coolest": "Coolest first"
       },
       "composition": {
-        "title": "Composition",
-        "intro": "Move the squares and change their size: the same colours look different according to their place and their surface (contrast of extension).",
-        "figure": "Composition of {{name}}",
+        "title": "Proportion check",
+        "intro": "A way to see the proportions before painting: how much of each colour? Make a square bigger or smaller, move it, and watch the balance change. A little of a strong colour holds its own against a lot of a quiet one (contrast of extension).",
+        "figure": "Proportion check of {{name}}",
         "square": "Colour {{n}}, {{hex}}: {{size}} % wide. Arrows to move it, + and − to resize it, Page up and Page down to put it in front or behind.",
         "ground": "Ground",
         "groundLabel": "Ground: colour {{n}}, {{hex}}",
@@ -579,7 +579,7 @@
         "back": "Send to back",
         "reset": "Reset",
         "selectHint": "Touch a square to move it; its corner resizes it.",
-        "shares": "Surface of each colour",
+        "shares": "Proportion of each colour",
         "share": "Colour {{n}}: {{share}} %"
       }
     }

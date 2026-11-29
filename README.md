@@ -69,7 +69,7 @@ which hues are within reach and which escape the palette.
 ### My palettes
 
 Make your own palettes, or import them from a JSON file; the list starts empty. View a palette to read it as in
-the colour theory cards, set its colours out in a composition of squares to move and resize, and mix its colours
+the colour theory cards, check its proportions with squares to move and resize, and mix its colours
 from generic paints or from your own tubes. Palettes stay on the device and travel as a JSON file.
 
 ## Targets
