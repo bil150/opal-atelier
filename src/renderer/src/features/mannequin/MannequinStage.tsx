@@ -3,6 +3,7 @@ import { useTranslation } from 'react-i18next'
 import type { MannequinSettings } from './mannequin-settings'
 import { CAMERA_ELEVATION, clamp, dragOrbit } from './pose-math'
 import type { Pose } from './poses'
+import { backdropColours, gradientStops, parseCssRgb } from './scene/backdrop-colours'
 import { MannequinScene } from './scene/mannequin-scene'
 
 /** Whether this browser can draw WebGL (checked once). */
@@ -56,12 +57,25 @@ export function MannequinStage({ settings, pose, view, onScene, overlay }: Manne
     }
     sceneRef.current = scene
     announce?.(scene)
+    // The scene takes the theme's colours: the frame's background (paper) and text (ink), and the
+    // highlight colour, read from a hidden probe (a CSS variable holding light-dark() can't be read as is).
     const backdrop = () => {
-      const rgb = /\d+(\.\d+)?/g
-      const [r = 240, g = 240, b = 240] = (getComputedStyle(frame).backgroundColor.match(rgb) ?? []).map(
-        Number,
+      const style = getComputedStyle(frame)
+      const probe = document.createElement('span')
+      probe.style.cssText = 'position:absolute;width:0;height:0;background:var(--color-highlight)'
+      frame.append(probe)
+      const highlight = getComputedStyle(probe).backgroundColor
+      probe.remove()
+      const paper = parseCssRgb(style.backgroundColor, [0.98, 0.98, 0.97])
+      scene.setBackdrop(
+        backdropColours(
+          paper,
+          parseCssRgb(style.color, [0.08, 0.13, 0.24]),
+          parseCssRgb(highlight, paper),
+          // Opal's page gradient, read from the page itself so the scene always matches it.
+          gradientStops(getComputedStyle(document.body).backgroundImage),
+        ),
       )
-      scene.setBackdrop((0.3 * r + 0.59 * g + 0.11 * b) / 255 > 0.5)
     }
     const resize = () => scene.resize(frame.clientWidth, frame.clientHeight)
     backdrop()
