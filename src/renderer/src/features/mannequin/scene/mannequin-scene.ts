@@ -17,6 +17,10 @@ import {
   type Rotation,
 } from '../pose-math'
 import { HeldObject, Side, type JointName, type Pose } from '../poses'
+import type { BackdropColours, Rgb } from './backdrop-colours'
+
+/** Colour stops of a page gradient the sky can draw (Opal has four). */
+const SKY_STOPS = 4
 import { buildFigure, disposeFigure, visibleBox, type Figure } from './figure'
 import { MaterialRole, disposeMaterials, makeMaterials, type MaterialSet } from './materials'
 import { placeProps } from './props'
@@ -26,11 +30,6 @@ const TRANSITION_MS = 380
 export interface CameraAngles {
   readonly azimuth: number
   readonly elevation: number
-}
-
-const grey = (v: number) => {
-  const h = Math.round(clamp(v, 0, 1) * 255)
-  return new THREE.Color(`rgb(${h},${h},${h})`)
 }
 
 export class MannequinScene {
@@ -85,11 +84,33 @@ export class MannequinScene {
         side: THREE.BackSide,
         depthWrite: false,
         fog: false,
-        uniforms: { top: { value: new THREE.Color() }, horizon: { value: new THREE.Color() } },
+        uniforms: {
+          top: { value: new THREE.Color() },
+          horizon: { value: new THREE.Color() },
+          // The page's own gradient (Opal), across the picture like the CSS one (135°); 0 stops: none.
+          stops: { value: Array.from({ length: SKY_STOPS }, () => new THREE.Color()) },
+          stopCount: { value: 0 },
+          resolution: { value: new THREE.Vector2(1, 1) },
+        },
         vertexShader:
           'varying vec3 vDir; void main() { vDir = position; gl_Position = projectionMatrix * modelViewMatrix * vec4(position, 1.0); }',
         fragmentShader: `uniform vec3 top; uniform vec3 horizon; varying vec3 vDir;
-void main() { float h = smoothstep(0.0, 0.75, normalize(vDir).y); gl_FragColor = vec4(mix(horizon, top, h), 1.0);
+uniform vec3 stops[${SKY_STOPS}]; uniform float stopCount; uniform vec2 resolution;
+vec3 pageGradient(float t) {
+  float seg = t * (stopCount - 1.0);
+  float i = min(floor(seg), stopCount - 2.0);
+  vec3 a = stops[0]; vec3 b = stops[1];
+  for (int k = 1; k < ${SKY_STOPS - 1}; k++) { if (float(k) == i) { a = stops[k]; b = stops[k + 1]; } }
+  return mix(a, b, clamp(seg - i, 0.0, 1.0));
+}
+void main() {
+  float h = smoothstep(0.0, 0.75, normalize(vDir).y);
+  vec3 c = mix(horizon, top, h);
+  if (stopCount >= 2.0) {
+    vec2 uv = gl_FragCoord.xy / resolution;
+    c = pageGradient(clamp((uv.x + 1.0 - uv.y) * 0.5, 0.0, 1.0));
+  }
+  gl_FragColor = vec4(c, 1.0);
 #include <colorspace_fragment>
 }`,
       }),
@@ -137,17 +158,22 @@ void main() { float h = smoothstep(0.0, 0.75, normalize(vDir).y); gl_FragColor =
     this.render()
   }
 
-  /** Light and dark greys of the floor and sky, following the page's backdrop. */
-  setBackdrop(light: boolean): void {
-    const top = light ? grey(0.62) : grey(0.07)
-    const horizon = light ? grey(0.93) : grey(0.32)
-    const uniforms = this.#sky.material.uniforms as Record<'top' | 'horizon', { value: THREE.Color }>
-    uniforms.top.value.copy(top)
+  /** Floor, sky and fog in the page's theme colours (see backdrop-colours.ts). */
+  setBackdrop(colours: BackdropColours): void {
+    const srgb = ([r, g, b]: Rgb) => new THREE.Color().setRGB(r, g, b, THREE.SRGBColorSpace)
+    const horizon = srgb(colours.horizon)
+    const uniforms = this.#skyUniforms()
+    uniforms.top.value.copy(srgb(colours.top))
     uniforms.horizon.value.copy(horizon)
+    const stops = colours.sky.slice(0, SKY_STOPS)
+    uniforms.stopCount.value = stops.length
+    stops.forEach((stop, i) => uniforms.stops.value[i]?.copy(srgb(stop)))
     this.#scene.background = horizon
     this.#fog.color.copy(horizon)
-    this.#floor.material.color.copy(light ? grey(0.68) : grey(0.2))
-    this.#grid.material.color.set(light ? 0x000000 : 0xffffff)
+    const floor = srgb(colours.floor)
+    this.#floor.material.color.copy(floor)
+    this.#floor.material.emissive.copy(floor).multiplyScalar(colours.floorGlow)
+    this.#grid.material.color.copy(srgb(colours.grid))
     this.render()
   }
 
@@ -219,8 +245,19 @@ void main() { float h = smoothstep(0.0, 0.75, normalize(vDir).y); gl_FragColor =
     this.render()
   }
 
+  #skyUniforms() {
+    return this.#sky.material.uniforms as {
+      top: { value: THREE.Color }
+      horizon: { value: THREE.Color }
+      stops: { value: THREE.Color[] }
+      stopCount: { value: number }
+      resolution: { value: THREE.Vector2 }
+    }
+  }
+
   resize(width: number, height: number): void {
     this.#renderer.setSize(Math.max(1, width), Math.max(1, height), false)
+    this.#renderer.getDrawingBufferSize(this.#skyUniforms().resolution.value)
     this.#camera.aspect = Math.max(1, width) / Math.max(1, height)
     this.#camera.updateProjectionMatrix()
     if (!this.#box.isEmpty()) this.refit()
