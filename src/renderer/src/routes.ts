@@ -18,6 +18,7 @@ export enum ToolPath {
   ColorWheel = '/color/wheel',
   ColorMix = '/color/mix',
   ColorPalette = '/color/palette',
+  ColorLibrary = '/color/library',
   ColorTemperature = '/color/temperature',
   ColorTheory = '/color/theory',
   MannequinPoses = '/mannequin/poses',
