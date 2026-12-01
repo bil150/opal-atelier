@@ -127,7 +127,7 @@ jobs:
           run-id: ${{ needs.find-build.outputs.run-id }}
           github-token: ${{ github.token }}
       # Pages takes its files in its own package format: the same files, repackaged, not rebuilt.
-      - uses: actions/configure-pages@v5
+      - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v4
         with:
           path: dist-web
