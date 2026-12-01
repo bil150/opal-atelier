@@ -40,7 +40,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       # Get the code (of the pull request, or of main).
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Node.js in the version of .nvmrc, with the npm cache for faster installs.
       - uses: actions/setup-node@v5
@@ -61,7 +61,7 @@ jobs:
     needs: check
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
@@ -86,7 +86,7 @@ jobs:
         os: [windows-latest, macos-latest, ubuntu-latest]
     runs-on: ${{ matrix.os }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
       - uses: actions/setup-node@v5
         with:
           node-version-file: .nvmrc
