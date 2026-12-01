@@ -48,7 +48,7 @@ jobs:
       run-id: ${{ steps.ci.outputs.run-id }}
       version: ${{ steps.version.outputs.version }}
     steps:
-      - uses: actions/checkout@v5
+      - uses: actions/checkout@v7
 
       # Releases come from main only (the website too: it is the public version).
       - name: Started on main
